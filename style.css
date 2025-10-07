@@ -1,0 +1,158 @@
+	@import url('https://fonts.cdnfonts.com/css/super-mario-256');
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Super Mario 256', sans-serif;
+	font-size: 40px;
+}
+.background {
+	height: 100vh;
+	width: 100vw;
+	background: url('img/fondo.jpeg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+.bird {
+	height: 100px;
+	width: 130px;
+	position: fixed;
+	top: 40vh;
+	left: 30vw;
+	z-index: 100;
+}
+.pipe_sprite {
+	position: fixed;
+	top: 40vh;
+	left: 100vw;
+	height: 70vh;
+	width: 6vw;
+	background: repeating-linear-gradient(
+		45deg, 
+		rgb(0, 200, 255), 
+		rgb(13, 0, 255) 10%, 
+		white 10%, 
+		white 20%
+	);
+	border: 5px solid #B27E50;
+	border-radius: 10px;
+	box-shadow: 
+		0 4px 8px rgba(0, 0, 0, 0.3), 
+		inset 0 -4px 8px rgba(255, 255, 255, 0.4);
+	transform: perspective(500px) rotateX(10deg) rotateY(10deg);
+
+}
+.message {
+	position: absolute;
+	z-index: 10;
+	color: black;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	text-align: center;
+	background-image: url("img/ini.jpg");
+}
+.messageStyle{
+	background-image: url("img/ini.jpg");
+	padding: 30vh;
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+	border-radius: 5%;
+}
+.score {
+	position: fixed;
+	z-index: 10;
+	height: 10vh;
+	font-size: 10vh;
+	font-weight: 100;
+	color: white;
+	-webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: black;
+	top: 0;
+	left: 5%;
+	margin: 10px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+.score_val {
+	color: rgb(0, 145, 255);
+	font-weight: bold;
+}
+
+
+.button {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background-color: rgb(20, 20, 20);
+	border: none;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+	cursor: pointer;
+	transition-duration: .3s;
+	overflow: hidden;
+	position: relative;
+  }
+  
+  .svgIcon {
+	width: 12px;
+	transition-duration: .3s;
+  }
+  
+  .svgIcon path {
+	fill: white;
+  }
+  
+  .button:hover {
+	width: 140px;
+	border-radius: 50px;
+	transition-duration: .3s;
+	background-color: rgb(12, 106, 221);
+	align-items: center;
+  }
+  
+  .button:hover .svgIcon {
+	width: 50px;
+	transition-duration: .3s;
+	transform: translateY(60%);
+  }
+  
+  .button::before {
+	position: absolute;
+	top: -20px;
+	content: "Reiniciar ";
+	color: white;
+	transition-duration: .3s;
+	font-size: 2px;
+  }
+  
+  .button:hover::before {
+	font-size: 13px;
+	opacity: 1;
+	transform: translateY(30px);
+	transition-duration: .3s;
+  }
+  
+  
+
+@media only screen and (max-width: 1080px) {
+    .message{
+		font-size: 50px;
+		top: 50%;
+		white-space: nowrap;
+	}
+	.score{
+		font-size: 8vh;
+	}
+	.bird{
+		width: 120px;
+		height: 90px;
+	}
+	.pipe_sprite{
+		width: 14vw;
+	}
+}
